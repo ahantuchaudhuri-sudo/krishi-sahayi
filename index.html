@@ -14,7 +14,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const uid=()=>Math.random().toString(36).slice(2,9);
 const EM={Vegetables:'🥬',Fruits:'🍎',Grains:'🌾',Dairy:'🥛',Spices:'🌶️'},CATS=Object.keys(EM);
 const STEPS=['Approved','Shipped','Delivered'];
-let db=null,me=null,apiStatus='Connecting to API',apiWrites=0,ui={ai:[],aiDraft:'',aiBusy:false,tab:'',cat:'All',q:'',cart:{},role:'farmer',err:''};
+let db=null,me=null,apiStatus='Connecting to API',apiMode=false,apiWrites=0,ui={ai:[],aiDraft:'',aiBusy:false,tab:'',cat:'All',q:'',cart:{},role:'farmer',err:''};
 try{db=JSON.parse(localStorage.getItem('ks_db'))}catch(e){}
 if(!db)db=seed();
 function seed(){
@@ -24,24 +24,17 @@ function seed(){
  products:[p('f1','Tomatoes','Vegetables',32,120,'kg'),p('f1','Spinach','Vegetables',25,40,'kg'),p('f1','Basmati rice','Grains',95,300,'kg'),p('f1','Bananas','Fruits',48,70,'dozen'),
  p('f2','Alphonso mangoes','Fruits',180,60,'kg'),p('f2','Fresh milk','Dairy',58,80,'litre'),p('f2','Turmeric powder','Spices',220,25,'kg'),p('f2','Wheat','Grains',38,500,'kg')],
  orders:[],msgs:[]}}
-const save=()=>{try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}
- if(location.protocol==='http:'||location.protocol==='https:'){apiWrites++;fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)}).then(r=>{if(!r.ok)throw Error('API save failed');apiStatus='API connected'}).catch(()=>{apiStatus='API offline';toast('API connection lost. Your changes are saved in this browser.')}).finally(()=>apiWrites--)};
-};
+const save=()=>{try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}};
+async function apiCall(url,options={}){const r=await fetch(url,{credentials:'same-origin',...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});const data=await r.json().catch(()=>({}));if(!r.ok)throw Error(data.error||'API request failed');return data}
+function applyState(data){db=data.state;me=data.me;try{localStorage.setItem('ks_db',JSON.stringify(db));sessionStorage.setItem('ks_me',me.id)}catch(e){};ui.tab=tabs()[0][0];ui.err='';render()}
+async function refreshState(shouldRender=false){const data=await apiCall('/api/state');const before=JSON.stringify(db);db=data.state;me=data.me;try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){};if(shouldRender&&before!==JSON.stringify(db))render()}
 async function startApp(){
- if(location.protocol==='http:'||location.protocol==='https:'){
-  try{
-   const r=await fetch('/api/state');if(!r.ok)throw Error('API unavailable');const data=await r.json();
-   if(data.state){db=data.state;try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}}
-   const migrated=db.orders.some(o=>o.status==='Pending'||o.status==='Accepted');
-   if(migrated)db.orders.forEach(o=>{if(o.status==='Pending'||o.status==='Accepted')o.status='Approved'});
-   if(!data.state||migrated){const saved=await fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});if(!saved.ok)throw Error('API save failed')}
-   if(migrated)try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}
-   apiStatus='API connected'
-  }catch(e){apiStatus='API offline';}
- }else apiStatus='Browser storage only';
+ apiMode=location.protocol==='http:'||location.protocol==='https:';
+ if(apiMode){try{const r=await fetch('/api/state',{credentials:'same-origin'});if(r.ok){const d=await r.json();db=d.state;me=d.me;ui.tab=tabs()[0][0];try{localStorage.setItem('ks_db',JSON.stringify(db));sessionStorage.setItem('ks_me',me.id)}catch(e){};apiStatus='API connected'}else if(r.status===401){db={users:[],products:[],orders:[],msgs:[]};me=null;apiStatus='API connected';try{sessionStorage.removeItem('ks_me')}catch(e){}}else throw Error('API unavailable')}catch(e){apiStatus='API offline';try{db=JSON.parse(localStorage.getItem('ks_db'))||seed()}catch(x){db=seed()}me=null}}
+ else {apiStatus='Browser storage only';try{const id=sessionStorage.getItem('ks_me');me=db.users.find(u=>u.id===id)||null}catch(e){}}
  render();
 }
-try{const id=sessionStorage.getItem('ks_me');me=db.users.find(u=>u.id===id)||null}catch(e){}
+try{db=JSON.parse(localStorage.getItem('ks_db'))}catch(e){}if(!db)db=seed();
 const U=id=>db.users.find(u=>u.id===id)||{name:'Unknown'};
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 const when=t=>new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
@@ -49,35 +42,33 @@ function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id=
 function tabs(){return me.role==='farmer'?[['listings','My produce'],['orders','Orders'],['ai','Ask AI']]:[['browse','Browse'],['cart','Cart'],['orders','My orders'],['ai','Ask AI']]}
 
 /* auth */
-function signIn(e){e.preventDefault();const n=$('#nm').value.trim(),pw=$('#pw').value;
- if(!n||pw.length<3){ui.err='Enter a name and a password of 3+ characters.';return render()}
- let u=db.users.find(x=>x.name.toLowerCase()===n.toLowerCase()&&x.role===ui.role);
- if(u&&u.pw!==pw){ui.err='Wrong password for this account.';return render()}
- if(!u){u={id:uid(),name:n,pw,role:ui.role};db.users.push(u);save()}
- login(u)}
+async function signIn(e){e.preventDefault();const n=$('#nm').value.trim(),pw=$('#pw').value;
+ if(!n||pw.length<(apiMode?8:3)){ui.err=apiMode?'Enter a name and a password of 8+ characters.':'Enter a name and a password of 3+ characters.';return render()}
+ if(apiMode){try{const data=await apiCall('/api/auth',{method:'POST',body:JSON.stringify({name:n,password:pw,role:ui.role})});applyState(data)}catch(err){ui.err=err.message;render()}return}
+ let u=db.users.find(x=>x.name.toLowerCase()===n.toLowerCase()&&x.role===ui.role);if(u&&u.pw!==pw){ui.err='Wrong password for this account.';return render()}if(!u){u={id:uid(),name:n,pw,role:ui.role};db.users.push(u);save()}login(u)}
 function login(u){me=u;ui.err='';ui.tab=tabs()[0][0];try{sessionStorage.setItem('ks_me',u.id)}catch(e){}render()}
-function demo(id){login(U(id))}
-function logout(){me=null;ui.cart={};try{sessionStorage.removeItem('ks_me')}catch(e){}render()}
+function demo(id){if(apiMode)return;login(U(id))}
+async function logout(){if(apiMode){try{await apiCall('/api/logout',{method:'POST',body:'{}'})}catch(e){}}me=null;ui.cart={};try{sessionStorage.removeItem('ks_me')}catch(e){}render()}
 function setRole(r){ui.role=r;ui.err='';render()}
 function setTab(t){ui.tab=t;render()}
 
 /* farmer */
-function addProduct(e){e.preventDefault();const f=e.target;
- db.products.push({id:uid(),farmerId:me.id,name:f.n.value.trim(),cat:f.c.value,price:+f.p.value,stock:+f.s.value,unit:f.u.value});
- save();f.reset();render();toast('Produce listed')}
-function setStock(id,v){const p=db.products.find(x=>x.id===id);p.stock=Math.max(0,+v||0);save();toast('Stock updated')}
-function setPrice(id,v){const p=db.products.find(x=>x.id===id);p.price=Math.max(1,+v||1);save();toast('Price updated')}
-function delProduct(id){db.products=db.products.filter(p=>p.id!==id);save();render()}
-function advance(id){const o=db.orders.find(x=>x.id===id);o.status=STEPS[STEPS.indexOf(o.status)+1];save();render()}
+async function addProduct(e){e.preventDefault();const f=e.target;const item={name:f.n.value.trim(),cat:f.c.value,price:+f.p.value,stock:+f.s.value,unit:f.u.value};
+ if(apiMode){try{const d=await apiCall('/api/products',{method:'POST',body:JSON.stringify(item)});applyState(d)}catch(err){toast(err.message)}return}
+ db.products.push({id:uid(),farmerId:me.id,...item});save();f.reset();render();toast('Produce listed')}
+async function setStock(id,v){const p=db.products.find(x=>x.id===id);if(apiMode){try{applyState(await apiCall('/api/products/'+id,{method:'PATCH',body:JSON.stringify({stock:Math.max(0,+v||0)})}))}catch(e){toast(e.message)}return}p.stock=Math.max(0,+v||0);save();toast('Stock updated')}
+async function setPrice(id,v){const p=db.products.find(x=>x.id===id);if(apiMode){try{applyState(await apiCall('/api/products/'+id,{method:'PATCH',body:JSON.stringify({price:Math.max(1,+v||1)})}))}catch(e){toast(e.message)}return}p.price=Math.max(1,+v||1);save();toast('Price updated')}
+async function delProduct(id){if(apiMode){try{applyState(await apiCall('/api/products/'+id,{method:'DELETE'}))}catch(e){toast(e.message)}return}db.products=db.products.filter(p=>p.id!==id);save();render()}
+async function advance(id){if(apiMode){const o=db.orders.find(x=>x.id===id);const status=o.status==='Approved'?'Shipped':'Delivered';try{applyState(await apiCall('/api/orders/'+id,{method:'PATCH',body:JSON.stringify({status})}))}catch(e){toast(e.message)}return}const o=db.orders.find(x=>x.id===id);o.status=STEPS[STEPS.indexOf(o.status)+1];save();render()}
 function restock(o){o.items.forEach(i=>{const p=db.products.find(x=>x.id===i.pid);if(p)p.stock+=i.qty})}
-function endOrder(id,s){const o=db.orders.find(x=>x.id===id);restock(o);o.status=s;save();render()}
+async function endOrder(id,s){if(apiMode){try{applyState(await apiCall('/api/orders/'+id,{method:'PATCH',body:JSON.stringify({status:s})}))}catch(e){toast(e.message)}return}const o=db.orders.find(x=>x.id===id);restock(o);o.status=s;save();render()}
 
 /* consumer */
 function addCart(id){const p=db.products.find(x=>x.id===id),n=(ui.cart[id]||0)+1;
  if(n>p.stock)return toast('Only '+p.stock+' '+p.unit+' in stock');ui.cart[id]=n;render();toast(p.name+' added')}
 function chg(id,d){const p=db.products.find(x=>x.id===id),n=(ui.cart[id]||0)+d;
  if(n>p.stock)return toast('Only '+p.stock+' '+p.unit+' in stock');if(n<=0)delete ui.cart[id];else ui.cart[id]=n;render()}
-function checkout(){const by={};
+async function checkout(){if(apiMode){try{const d=await apiCall('/api/orders',{method:'POST',body:JSON.stringify({items:Object.entries(ui.cart).map(([pid,qty])=>({pid,qty}))})});ui.cart={};applyState(d);toast('Approved and sent to '+(d.sentTo||['the farmer']).join(', '))}catch(e){toast(e.message)}return}const by={};
  for(const [id,q] of Object.entries(ui.cart)){const p=db.products.find(x=>x.id===id);
   if(!p||q>p.stock)return toast('Stock changed for '+(p?p.name:'an item')+'. Update your cart.');
   (by[p.farmerId]=by[p.farmerId]||[]).push({pid:id,name:p.name,price:p.price,unit:p.unit,qty:q})}
@@ -130,9 +121,9 @@ function vAuth(){const f=ui.role==='farmer';
  return `<div class="auth"><section class="auth-art"><div class="logo" style="color:#fffdf6">Krishi Sahayi</div><div><h1>Good food starts with good soil.</h1><p>Meet the farmers behind your food. Shop fresh, local produce and help every harvest find a home.</p></div><div class="auth-stats"><span>🌾 Farm direct</span><span>🥬 Seasonal picks</span><span>🤝 Fair trade</span></div></section><section class="auth-copy"><div class="logo">Welcome to the market</div>
  <div class="split"><button class="role ${f?'on':''}" onclick="setRole('farmer')"><b>I grow</b>List produce, manage stock, fulfil orders</button>
  <button class="role ${f?'':'on'}" onclick="setRole('consumer')"><b>I buy</b>Browse farms, order, track delivery</button></div>
- <form class="stack" onsubmit="signIn(event)"><input id="nm" placeholder="Your name" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+ <form class="stack" onsubmit="signIn(event)"><input id="nm" placeholder="Your name" autocomplete="username"><input id="pw" type="password" placeholder="Password (8+ characters online)" autocomplete="current-password">
  ${ui.err?`<div role="alert" style="color:var(--dg)">${ui.err}</div>`:''}<button style="width:100%">Sign in or create ${f?'farmer':'consumer'} account</button></form>
- <div class="row"><span class="mu">Just exploring?</span><button class="g" onclick="demo('f1')">Demo as farmer</button><button class="g" onclick="demo('c1')">Demo as consumer</button></div></section></div>`}
+ ${apiMode?'':`<div class="row"><span class="mu">Just exploring?</span><button class="g" onclick="demo('f1')">Demo as farmer</button><button class="g" onclick="demo('c1')">Demo as consumer</button></div>`}</section></div>`}
 
 function localAdvice(question){
  const q=question.toLowerCase(),items=db.products.filter(p=>me.role==='farmer'?p.farmerId===me.id:p.stock>0);
@@ -163,12 +154,7 @@ function vAI(){const f=me.role==='farmer';
  return `<div class="stack"><div class="row">${sg.map(s=>`<button class="chip" onclick="askAI('${s}')">${s}</button>`).join('')}</div>
  <div class="chat" id="thread">${ui.ai.length?ui.ai.map(m=>`<div class="b ${m.r==='u'?'me':''}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join(''):'<p class="mu">Ask Krishi AI about pricing, listings, recipes or storage.</p>'}${ui.aiBusy?'<div class="b mu">Thinking…</div>':''}</div>
  <form class="row" style="flex-wrap:nowrap" onsubmit="event.preventDefault();askAI()"><input id="aimsg" autocomplete="off" placeholder="Ask Krishi AI" value="${esc(ui.aiDraft)}" oninput="ui.aiDraft=this.value"><button ${ui.aiBusy?'disabled':''}>Ask</button></form></div>`}
-async function refreshOrders(){
- if(apiWrites||location.protocol==='file:'||document.hidden)return;
- try{const r=await fetch('/api/state');if(!r.ok)return;const data=await r.json();if(!data.state)return;
-  if(JSON.stringify(data.state)!==JSON.stringify(db)){db=data.state;try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){};apiStatus='API connected';if(me&&ui.tab==='orders')render()}
- }catch(e){apiStatus='API offline'}
-}
+async function refreshOrders(){if(!apiMode||apiWrites||document.hidden||!me)return;try{await refreshState(me&&ui.tab==='orders')}catch(e){if(e.message!=='Sign in to continue.')apiStatus='API offline'}}
 function render(){
  const a=document.activeElement&&document.activeElement.id;
  if(!me){$('#app').innerHTML=vAuth();return}
@@ -182,5 +168,5 @@ function render(){
 }
 window.addEventListener('storage',e=>{if(e.key!=='ks_db'||!e.newValue)return;try{db=JSON.parse(e.newValue)}catch(x){return}
  if(me&&ui.tab==='orders')render()});
-startApp().then(()=>{if(location.protocol==='http:'||location.protocol==='https:')setInterval(refreshOrders,2500)});
+startApp().then(()=>{if(apiMode)setInterval(refreshOrders,2500)});
 </script></body></html>
