@@ -1,33 +1,26 @@
 # Krishi Sahayi
 
-A farm-to-consumer marketplace with farmer and shopper accounts, live product listings, and order tracking.
+A farm-to-consumer marketplace with farmer and shopper accounts, product listings, and order tracking.
 
-## Run locally
+## Free Cloudflare hosting
 
-Requires Node.js 18 or newer.
+The production app uses a Cloudflare Worker for the API and D1 for accounts, listings, and orders. Workers do not spin down from inactivity. Cloudflare's free request and database limits apply; see [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) and [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/).
 
-```sh
-npm start
-```
+### One-time setup
 
-Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
+1. Install Node.js 18 or newer, then run `npm install`.
+2. Sign in to Cloudflare with `npx wrangler login`.
+3. Create the free D1 database: `npx wrangler d1 create krishi-sahayi-db`.
+4. Copy the returned database ID into `wrangler.jsonc` in place of `REPLACE_WITH_D1_DATABASE_ID`.
+5. Create the tables: `npm run db:remote`.
+6. Publish: `npm run deploy`.
 
-## Deploy on Render
+Cloudflare prints the public `workers.dev` URL after deployment. Create separate farmer and shopper accounts in the app. Checkout automatically approves the order and routes it to the farmer account that listed the product.
 
-This repository includes `render.yaml` for a Render Blueprint deployment. It runs the API and app together, configures a health check, and mounts a persistent disk for account and order data.
+## Run the local Node version
 
-1. In Render, choose **New → Blueprint** and connect this repository.
-2. Review the service and disk charges before applying the Blueprint.
-3. After deploy, open the Render service URL and create farmer and shopper accounts.
+Run `npm start`, then open [http://127.0.0.1:4173](http://127.0.0.1:4173). This local version uses `server.js`; the deployed version uses `worker.js` and D1.
 
-The Blueprint uses Render's paid Starter web service and a 1 GB persistent disk. The current list price is about **$7.25/month** ($7 service + $0.25 disk), before any applicable tax or other usage charges. A free service's filesystem is ephemeral and would lose account/order data on restarts.
+## Data and security
 
-## API behavior
-
-- Passwords are stored as salted scrypt hashes.
-- Sessions use HttpOnly cookies.
-- Shoppers see their own orders; farmers see orders assigned to them.
-- New orders are automatically approved and routed to the relevant farmer account.
-- The `/api/health` endpoint is the Render health check.
-
-Do not commit `data.json`; it contains live account and marketplace data.
+The Worker stores salted PBKDF2 password hashes, hashes session tokens before storing them, uses HttpOnly cookies, and scopes order access to the involved farmer and shopper. D1 is the source of truth for deployed data. Do not commit `data.json`, credentials, or API tokens.
