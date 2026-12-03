@@ -168,5 +168,5 @@ function render(){
 }
 window.addEventListener('storage',e=>{if(e.key!=='ks_db'||!e.newValue)return;try{db=JSON.parse(e.newValue)}catch(x){return}
  if(me&&ui.tab==='orders')render()});
-startApp().then(()=>{if(apiMode)setInterval(refreshOrders,2500)});
+startApp().then(()=>{if(apiMode)setInterval(refreshOrders,15000)});
 </script></body></html>
