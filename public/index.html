@@ -123,7 +123,7 @@ function vAuth(){const f=ui.role==='farmer';
  <button class="role ${f?'':'on'}" onclick="setRole('consumer')"><b>I buy</b>Browse farms, order, track delivery</button></div>
  <form class="stack" onsubmit="signIn(event)"><input id="nm" placeholder="Your name" autocomplete="username"><input id="pw" type="password" placeholder="Password (8+ characters online)" autocomplete="current-password">
  ${ui.err?`<div role="alert" style="color:var(--dg)">${ui.err}</div>`:''}<button style="width:100%">Sign in or create ${f?'farmer':'consumer'} account</button></form>
- <div class="stack" style="margin-top:1rem"><div class="mu">Preview the original market with sample produce. Demo changes stay in this browser.</div><div class="row"><button class="g" onclick="demo(\'f1\')">Demo as farmer</button><button class="g" onclick="demo(\'c1\')">Demo as consumer</button></div></div></section></div>`}
+ <div class="stack" style="margin-top:1rem"><div class="mu">Preview the original market with sample produce. Demo changes stay in this browser.</div><div class="row"><button class="g" onclick="demo('f1')">Demo as farmer</button><button class="g" onclick="demo('c1')">Demo as consumer</button></div></div></section></div>`}
 
 function localAdvice(question){
  const q=question.toLowerCase(),items=db.products.filter(p=>me.role==='farmer'?p.farmerId===me.id:p.stock>0);
