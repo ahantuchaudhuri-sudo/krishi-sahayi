@@ -1,0 +1,8 @@
+{
+  "name": "krishi-sahayi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Krishi Sahayi farm-to-consumer marketplace",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
