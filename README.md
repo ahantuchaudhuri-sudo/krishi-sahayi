@@ -23,3 +23,20 @@ Run `npm start`, then open [http://127.0.0.1:4173](http://127.0.0.1:4173). This 
 ## Data and security
 
 The Worker stores salted PBKDF2 password hashes, hashes session tokens before storing them, uses HttpOnly cookies, and scopes order access to the involved farmer and shopper. D1 is the source of truth for deployed data. Do not commit `data.json`, credentials, or API tokens.
+
+## Run a self-hosted Docker copy
+
+This is a separate copy of the app. Its data does not automatically sync with the live Cloudflare D1 database.
+
+1. Install Docker Desktop or Docker Engine with Compose.
+2. In this folder run `docker compose up --build -d`.
+3. Open [http://127.0.0.1:4173](http://127.0.0.1:4173).
+
+Docker saves the local copy's accounts and orders in the named `krishi-sahayi-data` volume on the computer running Docker. `docker compose down` keeps that volume; `docker compose down --volumes` deletes it. A Docker volume protects data from container replacement, not from loss or failure of the computer. Make separate backups:
+
+```sh
+mkdir -p backups
+docker compose exec -T krishi-sahayi cat /data/data.json > "backups/krishi-sahayi-$(date +%F).json"
+```
+
+Keep backups somewhere separate, such as an external drive or a private cloud account. Backup files contain account and order data; they are ignored by Git.
