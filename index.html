@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krishi Sahayi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f6e9;--sf:#fffdf6;--ink:#183b2d;--mu:#66786a;--br:#286344;--bi:#fffdf6;--ac:#d6ec76;--ln:#dce5cf;--dg:#b64b3b;--sun:#f4b74f;--shadow:0 18px 50px #1c412011;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#e3edbd 0,transparent 35%),var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0;letter-spacing:-.035em}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;border-radius:14px;padding:.68rem 1.05rem;background:var(--br);color:var(--bi);font-weight:700;transition:transform .18s,box-shadow .18s,background .18s}button:hover{transform:translateY(-1px);box-shadow:0 8px 20px #183b2d22}button.g{background:transparent;color:var(--ink);border:1px solid var(--ln)}button.d{background:#fff6f1;color:var(--dg);border:1px solid #efc6bb}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}input,select{background:#fff;border:1px solid var(--ln);border-radius:13px;padding:.72rem .85rem;width:100%}.wrap{max-width:1120px;margin:0 auto;padding:1.2rem 1.35rem 3rem}header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.85rem 1rem;background:#fffdf6eF;border:1px solid #dce5cf;border-radius:20px;margin-bottom:.8rem;box-shadow:0 5px 25px #183b2d08;backdrop-filter:blur(10px)}.logo{font:800 1.4rem 'Bricolage Grotesque',sans-serif;color:var(--br);display:inline-flex;align-items:center;gap:.55rem}.logo:before{content:'✳';display:grid;place-items:center;width:2rem;height:2rem;border-radius:11px;background:var(--ac);color:var(--br);font-size:1.15rem}nav{display:flex;gap:.45rem;overflow-x:auto;padding:.25rem 0 1.1rem;scrollbar-width:none}nav button{background:transparent;color:var(--mu);border:1px solid transparent;white-space:nowrap;padding:.6rem .9rem}nav button.on{background:var(--br);color:var(--bi);border-color:var(--br);box-shadow:0 7px 18px #28634430}.bd{background:var(--ac);color:#12331f;border-radius:99px;padding:0 .5rem;margin-left:.3rem;font-size:.8rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1rem}.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:1.15rem;box-shadow:var(--shadow)}.card.so{opacity:.55}.em{font-size:2.4rem;line-height:1;display:grid;place-items:center;background:#eff4df;border-radius:16px;width:3.5rem;height:3.5rem;margin-bottom:.9rem}.mu{color:var(--mu);font-size:.91rem}.row{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.stack>*+*{margin-top:.9rem}.chip{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:99px;padding:.38rem .85rem}.chip.on{background:var(--ac);color:#12331f;border-color:var(--ac)}.st{display:flex;gap:4px;margin:.6rem 0 .2rem}.st i{flex:1;height:7px;border-radius:8px;background:var(--ln)}.st i.f{background:var(--br)}.tag{border-radius:99px;padding:.18rem .65rem;font-size:.82rem;background:#edf3dc;color:var(--br);font-weight:700}.tag.bad{color:var(--dg);background:#fff0e9}.frm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.7rem;align-items:end}.frm label{font-size:.85rem;color:var(--mu);display:block;margin-bottom:.25rem}.split{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0}.role{padding:1.4rem 1rem;border-radius:20px;border:1px solid var(--ln);background:var(--sf);text-align:left;color:var(--ink);font-weight:400;box-shadow:var(--shadow)}.role.on{border:2px solid var(--br);background:#edf5e5;color:var(--br)}.role b{display:block;font:800 1.5rem 'Bricolage Grotesque',sans-serif;margin-bottom:.2rem}.chat{height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:.55rem;padding:.8rem;background:#f3f6e9;border-radius:18px}.b{max-width:78%;padding:.55rem .9rem;border-radius:16px;background:var(--sf);border:1px solid var(--ln)}.b.me{align-self:flex-end;background:var(--br);color:var(--bi);border-color:var(--br)}.b small{display:block;opacity:.7;font-size:.72rem}#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.1rem;border-radius:14px;z-index:9;box-shadow:var(--shadow)}.auth{max-width:920px;margin:3vh auto 0;display:grid;grid-template-columns:1.04fr .96fr;overflow:hidden;border-radius:30px;background:var(--sf);border:1px solid var(--ln);box-shadow:0 30px 80px #183b2d18}.auth-art{padding:2.4rem;background:var(--br);color:#fffdf6;position:relative;overflow:hidden;min-height:540px;display:flex;flex-direction:column;justify-content:space-between}.auth-art:before,.auth-art:after{content:'';position:absolute;border-radius:50%;background:#d6ec76}.auth-art:before{width:230px;height:230px;right:-80px;top:60px;opacity:.85}.auth-art:after{width:125px;height:125px;right:80px;top:205px;background:#f4b74f}.auth-art h1{font-size:clamp(2.5rem,5vw,4.3rem);line-height:1.02;max-width:440px;position:relative;z-index:1}.auth-art p{max-width:390px;color:#e4efdf;font-size:1.05rem}.auth-copy{padding:2.3rem;align-self:center}.auth-copy .logo{margin-bottom:1.5rem}.auth-copy .logo:before{content:'✳'}.auth-stats{display:flex;gap:.6rem;position:relative;z-index:1}.auth-stats span{background:#ffffff18;border:1px solid #ffffff36;padding:.6rem .8rem;border-radius:13px;font-size:.85rem}.welcome{padding:1.4rem 1.6rem;margin:.1rem 0 1rem;border-radius:24px;background:linear-gradient(115deg,#214e38,#34714b);color:#fffdf6;position:relative;overflow:hidden}.welcome:after{content:'🌱';position:absolute;font-size:6rem;right:5%;top:5%;opacity:.8;transform:rotate(-15deg)}.welcome h1{font-size:2rem}.welcome p{color:#d8e8d9;margin:.25rem 0 0}.metric{background:var(--sf);border:1px solid var(--ln);border-radius:18px;padding:.9rem 1rem;min-width:115px;box-shadow:var(--shadow)}.metric b{display:block;font:800 1.25rem 'Bricolage Grotesque',sans-serif}.metric span{font-size:.78rem;color:var(--mu)}@media(max-width:700px){.wrap{padding:.7rem}.auth{grid-template-columns:1fr;margin:1vh auto}.auth-art{min-height:330px;padding:1.5rem}.auth-art h1{font-size:2.7rem}.auth-copy{padding:1.5rem}.welcome:after{right:-.25rem;top:35%;font-size:4rem}}@media(max-width:520px){.split{grid-template-columns:1fr}header{padding:.7rem}.logo{font-size:1.12rem}.grid{grid-template-columns:1fr 1fr;gap:.65rem}.grid .card{padding:.85rem}.row.sp{align-items:flex-start}.welcome h1{font-size:1.6rem}}@media(prefers-reduced-motion:no-preference){.card{transition:transform .18s,border-color .18s}.card:hover{border-color:#a8c98e;transform:translateY(-2px)}}
+</style></head>
+<body><div class="wrap" id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const EM={Vegetables:'🥬',Fruits:'🍎',Grains:'🌾',Dairy:'🥛',Spices:'🌶️'},CATS=Object.keys(EM);
+const STEPS=['Approved','Shipped','Delivered'];
+let db=null,me=null,apiStatus='Connecting to API',apiWrites=0,ui={ai:[],aiDraft:'',aiBusy:false,tab:'',cat:'All',q:'',cart:{},role:'farmer',err:''};
+try{db=JSON.parse(localStorage.getItem('ks_db'))}catch(e){}
+if(!db)db=seed();
+function seed(){
+ const u=(id,name,role)=>({id,name,pw:'demo',role});
+ const p=(f,name,cat,price,stock,unit)=>({id:uid(),farmerId:f,name,cat,price,stock,unit});
+ return{users:[u('f1','Ravi','farmer'),u('f2','Meena','farmer'),u('c1','Anita','consumer')],
+ products:[p('f1','Tomatoes','Vegetables',32,120,'kg'),p('f1','Spinach','Vegetables',25,40,'kg'),p('f1','Basmati rice','Grains',95,300,'kg'),p('f1','Bananas','Fruits',48,70,'dozen'),
+ p('f2','Alphonso mangoes','Fruits',180,60,'kg'),p('f2','Fresh milk','Dairy',58,80,'litre'),p('f2','Turmeric powder','Spices',220,25,'kg'),p('f2','Wheat','Grains',38,500,'kg')],
+ orders:[],msgs:[]}}
+const save=()=>{try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}
+ if(location.protocol==='http:'||location.protocol==='https:'){apiWrites++;fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)}).then(r=>{if(!r.ok)throw Error('API save failed');apiStatus='API connected'}).catch(()=>{apiStatus='API offline';toast('API connection lost. Your changes are saved in this browser.')}).finally(()=>apiWrites--)};
+};
+async function startApp(){
+ if(location.protocol==='http:'||location.protocol==='https:'){
+  try{
+   const r=await fetch('/api/state');if(!r.ok)throw Error('API unavailable');const data=await r.json();
+   if(data.state){db=data.state;try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}}
+   const migrated=db.orders.some(o=>o.status==='Pending'||o.status==='Accepted');
+   if(migrated)db.orders.forEach(o=>{if(o.status==='Pending'||o.status==='Accepted')o.status='Approved'});
+   if(!data.state||migrated){const saved=await fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(db)});if(!saved.ok)throw Error('API save failed')}
+   if(migrated)try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){}
+   apiStatus='API connected'
+  }catch(e){apiStatus='API offline';}
+ }else apiStatus='Browser storage only';
+ render();
+}
+try{const id=sessionStorage.getItem('ks_me');me=db.users.find(u=>u.id===id)||null}catch(e){}
+const U=id=>db.users.find(u=>u.id===id)||{name:'Unknown'};
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const when=t=>new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';document.body.appendChild(t)}t.textContent=m;clearTimeout(t.h);t.h=setTimeout(()=>t.remove(),2200)}
+function tabs(){return me.role==='farmer'?[['listings','My produce'],['orders','Orders'],['ai','Ask AI']]:[['browse','Browse'],['cart','Cart'],['orders','My orders'],['ai','Ask AI']]}
+
+/* auth */
+function signIn(e){e.preventDefault();const n=$('#nm').value.trim(),pw=$('#pw').value;
+ if(!n||pw.length<3){ui.err='Enter a name and a password of 3+ characters.';return render()}
+ let u=db.users.find(x=>x.name.toLowerCase()===n.toLowerCase()&&x.role===ui.role);
+ if(u&&u.pw!==pw){ui.err='Wrong password for this account.';return render()}
+ if(!u){u={id:uid(),name:n,pw,role:ui.role};db.users.push(u);save()}
+ login(u)}
+function login(u){me=u;ui.err='';ui.tab=tabs()[0][0];try{sessionStorage.setItem('ks_me',u.id)}catch(e){}render()}
+function demo(id){login(U(id))}
+function logout(){me=null;ui.cart={};try{sessionStorage.removeItem('ks_me')}catch(e){}render()}
+function setRole(r){ui.role=r;ui.err='';render()}
+function setTab(t){ui.tab=t;render()}
+
+/* farmer */
+function addProduct(e){e.preventDefault();const f=e.target;
+ db.products.push({id:uid(),farmerId:me.id,name:f.n.value.trim(),cat:f.c.value,price:+f.p.value,stock:+f.s.value,unit:f.u.value});
+ save();f.reset();render();toast('Produce listed')}
+function setStock(id,v){const p=db.products.find(x=>x.id===id);p.stock=Math.max(0,+v||0);save();toast('Stock updated')}
+function setPrice(id,v){const p=db.products.find(x=>x.id===id);p.price=Math.max(1,+v||1);save();toast('Price updated')}
+function delProduct(id){db.products=db.products.filter(p=>p.id!==id);save();render()}
+function advance(id){const o=db.orders.find(x=>x.id===id);o.status=STEPS[STEPS.indexOf(o.status)+1];save();render()}
+function restock(o){o.items.forEach(i=>{const p=db.products.find(x=>x.id===i.pid);if(p)p.stock+=i.qty})}
+function endOrder(id,s){const o=db.orders.find(x=>x.id===id);restock(o);o.status=s;save();render()}
+
+/* consumer */
+function addCart(id){const p=db.products.find(x=>x.id===id),n=(ui.cart[id]||0)+1;
+ if(n>p.stock)return toast('Only '+p.stock+' '+p.unit+' in stock');ui.cart[id]=n;render();toast(p.name+' added')}
+function chg(id,d){const p=db.products.find(x=>x.id===id),n=(ui.cart[id]||0)+d;
+ if(n>p.stock)return toast('Only '+p.stock+' '+p.unit+' in stock');if(n<=0)delete ui.cart[id];else ui.cart[id]=n;render()}
+function checkout(){const by={};
+ for(const [id,q] of Object.entries(ui.cart)){const p=db.products.find(x=>x.id===id);
+  if(!p||q>p.stock)return toast('Stock changed for '+(p?p.name:'an item')+'. Update your cart.');
+  (by[p.farmerId]=by[p.farmerId]||[]).push({pid:id,name:p.name,price:p.price,unit:p.unit,qty:q})}
+ for(const [f,items] of Object.entries(by)){
+  items.forEach(i=>db.products.find(x=>x.id===i.pid).stock-=i.qty);
+  db.orders.push({id:uid(),consumerId:me.id,farmerId:f,items,total:items.reduce((s,i)=>s+i.price*i.qty,0),status:'Approved',ts:Date.now()})}
+ const names=Object.keys(by).map(id=>U(id).name);ui.cart={};save();ui.tab='orders';render();toast('Approved and sent to '+names.join(', '))}
+
+/* views */
+function card(p){const f=U(p.farmerId);return `<div class="card ${p.stock?'':'so'}"><div class="em">${EM[p.cat]}</div><h3>${esc(p.name)}</h3>
+ <div class="mu">by ${esc(f.name)} · ${p.stock} ${p.unit} left</div><div class="row sp" style="margin-top:.6rem"><b>${inr(p.price)}/${p.unit}</b>
+ <button ${p.stock?'':'disabled'} onclick="addCart('${p.id}')">${p.stock?'Add to cart':'Sold out'}</button></div>
+</div>`}
+function grid(){const q=ui.q.toLowerCase();
+ const l=db.products.filter(p=>(ui.cat==='All'||p.cat===ui.cat)&&(p.name.toLowerCase().includes(q)||U(p.farmerId).name.toLowerCase().includes(q)));
+ return l.length?l.map(card).join(''):'<p class="mu">No produce matches. Try another category or search.</p>'}
+function search(v){ui.q=v;$('#grid').innerHTML=grid()}
+function vBrowse(){return `<div class="stack"><input placeholder="Search produce or farmer" value="${esc(ui.q)}" oninput="search(this.value)" aria-label="Search">
+ <div class="row">${['All',...CATS].map(c=>`<button class="chip ${ui.cat===c?'on':''}" onclick="ui.cat='${c}';render()">${c}</button>`).join('')}</div>
+ <div class="grid" id="grid">${grid()}</div></div>`}
+function vCart(){const it=Object.entries(ui.cart).map(([id,q])=>({p:db.products.find(x=>x.id===id),q})).filter(x=>x.p);
+ if(!it.length)return '<div class="card"><h3>Your cart is empty</h3><p class="mu">Browse fresh produce and add what you need.</p><button onclick="setTab(\'browse\')">Browse produce</button></div>';
+ const tot=it.reduce((s,x)=>s+x.p.price*x.q,0);
+ return `<div class="stack">${it.map(({p,q})=>`<div class="card row sp"><div><b>${EM[p.cat]} ${esc(p.name)}</b><div class="mu">${esc(U(p.farmerId).name)} · ${inr(p.price)}/${p.unit}</div></div>
+ <div class="row"><button class="g" onclick="chg('${p.id}',-1)" aria-label="Remove one">−</button><b>${q}</b><button class="g" onclick="chg('${p.id}',1)" aria-label="Add one">+</button><b>${inr(p.price*q)}</b></div></div>`).join('')}
+ <div class="card row sp"><h3>Total ${inr(tot)}</h3><button onclick="checkout()">Place order</button></div></div>`}
+function vListings(){const mine=db.products.filter(p=>p.farmerId===me.id);
+ return `<div class="stack"><form class="card frm" onsubmit="addProduct(event)"><div><label>Produce</label><input name="n" required></div>
+ <div><label>Category</label><select name="c">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+ <div><label>Price (₹)</label><input name="p" type="number" min="1" required></div><div><label>Stock</label><input name="s" type="number" min="0" required></div>
+ <div><label>Unit</label><select name="u"><option>kg</option><option>dozen</option><option>litre</option></select></div><button>List produce</button></form>
+ ${mine.length?`<div class="grid">${mine.map(p=>`<div class="card"><div class="em">${EM[p.cat]}</div><h3>${esc(p.name)}</h3>
+ <div class="frm" style="margin:.6rem 0"><div><label>Price/${p.unit}</label><input type="number" min="1" value="${p.price}" onchange="setPrice('${p.id}',this.value)"></div>
+ <div><label>Stock</label><input type="number" min="0" value="${p.stock}" onchange="setStock('${p.id}',this.value)"></div></div>
+ <button class="d" onclick="delProduct('${p.id}')">Remove listing</button></div>`).join('')}</div>`:'<p class="mu">Nothing listed yet. Add your first produce above.</p>'}</div>`}
+function vOrders(){const f=me.role==='farmer';
+ const l=db.orders.filter(o=>f?o.farmerId===me.id:o.consumerId===me.id).sort((a,b)=>b.ts-a.ts);
+ if(!l.length)return `<div class="card"><h3>No orders yet</h3><p class="mu">${f?'Orders appear here automatically when shoppers order produce from your listings.':'Your placed orders will show up here.'}</p></div>`;
+ return `<div class="stack">${l.map(o=>{const i=STEPS.indexOf(o.status),other=U(f?o.consumerId:o.farmerId),dead=i<0;
+ const nxt=['Mark shipped','Mark delivered'][i];
+ return `<div class="card"><div class="row sp"><b>${f?'From':'From farmer'} ${esc(other.name)}</b><span class="tag ${dead?'bad':''}">${o.status}</span></div>
+ <div class="mu">${when(o.ts)}</div><ul>${o.items.map(x=>`<li>${esc(x.name)} × ${x.qty} ${x.unit} — ${inr(x.price*x.qty)}</li>`).join('')}</ul>
+ ${dead?'':`<div class="st">${STEPS.map((s,k)=>`<i class="${k<=i?'f':''}" title="${s}"></i>`).join('')}</div>`}
+ <div class="row sp"><b>${inr(o.total)}</b><div class="row">
+ ${f&&nxt?`<button onclick="advance('${o.id}')">${nxt}</button>`:''}
+ 
+ ${!f&&i===0?`<button class="d" onclick="endOrder('${o.id}','Cancelled')">Cancel order</button>`:''}
+</div></div></div>`}).join('')}</div>`}
+function vAuth(){const f=ui.role==='farmer';
+ return `<div class="auth"><section class="auth-art"><div class="logo" style="color:#fffdf6">Krishi Sahayi</div><div><h1>Good food starts with good soil.</h1><p>Meet the farmers behind your food. Shop fresh, local produce and help every harvest find a home.</p></div><div class="auth-stats"><span>🌾 Farm direct</span><span>🥬 Seasonal picks</span><span>🤝 Fair trade</span></div></section><section class="auth-copy"><div class="logo">Welcome to the market</div>
+ <div class="split"><button class="role ${f?'on':''}" onclick="setRole('farmer')"><b>I grow</b>List produce, manage stock, fulfil orders</button>
+ <button class="role ${f?'':'on'}" onclick="setRole('consumer')"><b>I buy</b>Browse farms, order, track delivery</button></div>
+ <form class="stack" onsubmit="signIn(event)"><input id="nm" placeholder="Your name" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+ ${ui.err?`<div role="alert" style="color:var(--dg)">${ui.err}</div>`:''}<button style="width:100%">Sign in or create ${f?'farmer':'consumer'} account</button></form>
+ <div class="row"><span class="mu">Just exploring?</span><button class="g" onclick="demo('f1')">Demo as farmer</button><button class="g" onclick="demo('c1')">Demo as consumer</button></div></section></div>`}
+
+function localAdvice(question){
+ const q=question.toLowerCase(),items=db.products.filter(p=>me.role==='farmer'?p.farmerId===me.id:p.stock>0);
+ if(/price|rate|cost|value/.test(q)){const p=items.find(x=>q.includes(x.name.toLowerCase()))||items[0];return p?`A useful starting point is ₹${p.price}/${p.unit}, which is the current listing price for ${p.name}. Compare nearby markets and your harvest costs before changing it.`:'Add a listing first and I can help you review its price.'}
+ if(/recipe|cook|meal|make/.test(q)){return items.length?`You could make a seasonal meal with ${items.slice(0,4).map(p=>p.name.toLowerCase()).join(', ')}. Check the Browse tab for current availability and quantities.`:'Browse the market to see what is fresh today.'}
+ if(/spinach|leafy|storage|fresh|wastage|waste/.test(q))return 'Keep leafy greens cool and dry: remove damaged leaves, wrap loosely in a clean slightly damp cloth, and refrigerate in a breathable container. Wash just before use.';
+ if(/order|deliver|ship|track/.test(q))return me.role==='farmer'?'Open Orders to accept a request, then mark it shipped and delivered as it moves along.':'Open My orders to see each order status. You can message the farmer from the order card.';
+ return 'I can help with listing prices, seasonal recipes, produce storage, reducing waste, and order steps. Try one of the suggested questions above.';
+}
+async function askAI(text){
+ text=(text||ui.aiDraft).trim();if(!text||ui.aiBusy)return;
+ ui.ai.push({r:'u',t:text});ui.aiDraft='';ui.aiBusy=true;render();
+ let out='';
+ try{
+  const s=window.claude&&await claude.use('sample');
+  if(!s)out=localAdvice(text);
+  else{
+   const list=db.products.filter(p=>me.role==='farmer'?p.farmerId===me.id:true).map(p=>p.name+' ('+p.cat+') Rs '+p.price+'/'+p.unit+', '+p.stock+' in stock').join('; ');
+   const talk=ui.ai.slice(-8).map(m=>(m.r==='u'?'User: ':'Krishi AI: ')+m.t).join('\n');
+   const r=await s('You are Krishi AI, a friendly assistant inside Krishi Sahayi, a farmer-to-consumer produce marketplace in India. The user is a '+me.role+'. Give practical, specific help on pricing, listings, recipes, storage and orders. Plain text, under 120 words, prices in rupees. Produce on the platform: '+(list||'none yet')+'.\n\nConversation:\n'+talk+'\n\nReply as Krishi AI.',{cache:false});
+   out=r.text;
+  }
+ }catch(e){out=e&&e.code==='not_granted'?'Permission to use Krishi AI was declined. Reload the page to try again.':e&&e.code==='rate_limited'?'Too many questions at once. Wait a moment and ask again.':localAdvice(text)}
+ ui.ai.push({r:'a',t:out});ui.aiBusy=false;render();
+}
+function vAI(){const f=me.role==='farmer';
+ const sg=f?['Suggest a fair price for my tomatoes','Write a short listing for fresh spinach','How can I reduce wastage of leafy vegetables?']:['What can I cook with the produce available now?','Which produce is best value today?','How do I keep spinach fresh for longer?'];
+ return `<div class="stack"><div class="row">${sg.map(s=>`<button class="chip" onclick="askAI('${s}')">${s}</button>`).join('')}</div>
+ <div class="chat" id="thread">${ui.ai.length?ui.ai.map(m=>`<div class="b ${m.r==='u'?'me':''}">${esc(m.t).replace(/\n/g,'<br>')}</div>`).join(''):'<p class="mu">Ask Krishi AI about pricing, listings, recipes or storage.</p>'}${ui.aiBusy?'<div class="b mu">Thinking…</div>':''}</div>
+ <form class="row" style="flex-wrap:nowrap" onsubmit="event.preventDefault();askAI()"><input id="aimsg" autocomplete="off" placeholder="Ask Krishi AI" value="${esc(ui.aiDraft)}" oninput="ui.aiDraft=this.value"><button ${ui.aiBusy?'disabled':''}>Ask</button></form></div>`}
+async function refreshOrders(){
+ if(apiWrites||location.protocol==='file:'||document.hidden)return;
+ try{const r=await fetch('/api/state');if(!r.ok)return;const data=await r.json();if(!data.state)return;
+  if(JSON.stringify(data.state)!==JSON.stringify(db)){db=data.state;try{localStorage.setItem('ks_db',JSON.stringify(db))}catch(e){};apiStatus='API connected';if(me&&ui.tab==='orders')render()}
+ }catch(e){apiStatus='API offline'}
+}
+function render(){
+ const a=document.activeElement&&document.activeElement.id;
+ if(!me){$('#app').innerHTML=vAuth();return}
+ const pend=me.role==='farmer'?db.orders.filter(o=>o.farmerId===me.id&&o.status==='Approved').length:Object.keys(ui.cart).length;
+ const V={ai:vAI,browse:vBrowse,cart:vCart,listings:vListings,orders:vOrders}[ui.tab];
+ $('#app').innerHTML=`<header><span class="logo">Krishi Sahayi</span><div class="row"><span class="tag">${apiStatus==='API connected'?'● API connected':apiStatus}</span><span class="mu">${esc(me.name)} · ${me.role==='farmer'?'Farmer':'Shopper'}</span><button class="g" onclick="logout()">Sign out</button></div></header>
+ <section class="welcome"><h1>${me.role==='farmer'?'Your farm, your market.':'A little closer to the farm.'}</h1><p>${me.role==='farmer'?'Share today’s harvest and keep your orders moving.':'Fresh picks from local growers, delivered with care.'}</p></section>
+ <nav>${tabs().map(([k,l])=>`<button class="${ui.tab===k?'on':''}" onclick="setTab('${k}')">${l}${(k==='orders'&&me.role==='farmer'||k==='cart')&&pend?`<span class="bd">${pend}</span>`:''}</button>`).join('')}</nav><main>${V()}</main>`;
+ const t=$('#thread');if(t)t.scrollTop=t.scrollHeight;
+ if((a==='msg'||a==='aimsg')&&$('#'+a)){const m=$('#'+a);m.focus();m.setSelectionRange(m.value.length,m.value.length)}
+}
+window.addEventListener('storage',e=>{if(e.key!=='ks_db'||!e.newValue)return;try{db=JSON.parse(e.newValue)}catch(x){return}
+ if(me&&ui.tab==='orders')render()});
+startApp().then(()=>{if(location.protocol==='http:'||location.protocol==='https:')setInterval(refreshOrders,2500)});
+</script></body></html>
