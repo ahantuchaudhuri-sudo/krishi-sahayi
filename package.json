@@ -2,7 +2,15 @@
   "name": "krishi-sahayi",
   "version": "1.0.0",
   "private": true,
-  "description": "Krishi Sahayi farm-to-consumer marketplace",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "description": "Krishi Sahayi marketplace on Cloudflare Workers and D1",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 execute krishi-sahayi-db --local --file=schema.sql",
+    "db:remote": "wrangler d1 execute krishi-sahayi-db --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
 }
