@@ -28,6 +28,7 @@ async function handleApi(request,env){const db=env.DB;const url=new URL(request.
   const b=await body(request),name=String(b.name||'').trim().slice(0,60),password=String(b.password||''),role=b.role;
   if(!name||password.length<8||!['farmer','consumer'].includes(role))return fail(400,'Enter your name and a password of at least 8 characters.');
   let user=await db.prepare('SELECT id,name,role,salt,hash FROM users WHERE name=? COLLATE NOCASE AND role=?').bind(name,role).first();
+  if(!user&&b.intent==='login')return fail(404,'No account found for this name and role.');
   if(user){const check=await passwordHash(password,user.salt);if(check!==user.hash)return fail(401,'Incorrect password.');}
   else{const salt=bytesHex(crypto.getRandomValues(new Uint8Array(16)));const hash=await passwordHash(password,salt);user={id:id(),name,role,salt,hash};try{await db.prepare('INSERT INTO users(id,name,role,salt,hash,created_at) VALUES(?,?,?,?,?,?)').bind(user.id,name,role,salt,hash,Date.now()).run()}catch{return fail(409,'An account with this name and role already exists. Sign in with its password.')}}
   const token=randomToken(),tokenHash=await digest(token),expires=Date.now()+7*24*60*60*1000;
