@@ -47,7 +47,7 @@ async function signIn(e){e.preventDefault();const n=$('#nm').value.trim(),pw=$('
  if(apiMode){try{const data=await apiCall('/api/auth',{method:'POST',body:JSON.stringify({name:n,password:pw,role:ui.role})});applyState(data)}catch(err){ui.err=err.message;render()}return}
  let u=db.users.find(x=>x.name.toLowerCase()===n.toLowerCase()&&x.role===ui.role);if(u&&u.pw!==pw){ui.err='Wrong password for this account.';return render()}if(!u){u={id:uid(),name:n,pw,role:ui.role};db.users.push(u);save()}login(u)}
 function login(u){me=u;ui.err='';ui.tab=tabs()[0][0];try{sessionStorage.setItem('ks_me',u.id)}catch(e){}render()}
-function demo(id){if(apiMode)return;login(U(id))}
+function demo(id){if(apiMode){db=seed();try{localStorage.removeItem('ks_db')}catch(e){};me=null;apiMode=false;apiStatus='Local demo only'}login(U(id))}
 async function logout(){if(apiMode){try{await apiCall('/api/logout',{method:'POST',body:'{}'})}catch(e){}}me=null;ui.cart={};try{sessionStorage.removeItem('ks_me')}catch(e){}render()}
 function setRole(r){ui.role=r;ui.err='';render()}
 function setTab(t){ui.tab=t;render()}
@@ -123,7 +123,7 @@ function vAuth(){const f=ui.role==='farmer';
  <button class="role ${f?'':'on'}" onclick="setRole('consumer')"><b>I buy</b>Browse farms, order, track delivery</button></div>
  <form class="stack" onsubmit="signIn(event)"><input id="nm" placeholder="Your name" autocomplete="username"><input id="pw" type="password" placeholder="Password (8+ characters online)" autocomplete="current-password">
  ${ui.err?`<div role="alert" style="color:var(--dg)">${ui.err}</div>`:''}<button style="width:100%">Sign in or create ${f?'farmer':'consumer'} account</button></form>
- ${apiMode?'':`<div class="row"><span class="mu">Just exploring?</span><button class="g" onclick="demo('f1')">Demo as farmer</button><button class="g" onclick="demo('c1')">Demo as consumer</button></div>`}</section></div>`}
+ <div class="stack" style="margin-top:1rem"><div class="mu">Preview the original market with sample produce. Demo changes stay in this browser.</div><div class="row"><button class="g" onclick="demo(\'f1\')">Demo as farmer</button><button class="g" onclick="demo(\'c1\')">Demo as consumer</button></div></div></section></div>`}
 
 function localAdvice(question){
  const q=question.toLowerCase(),items=db.products.filter(p=>me.role==='farmer'?p.farmerId===me.id:p.stock>0);
