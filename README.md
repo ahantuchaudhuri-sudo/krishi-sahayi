@@ -1,3 +1,19 @@
+<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 24 29 AM" src="https://github.com/user-attachments/assets/fd4787b1-96c4-4a37-8839-e0509b3c4786" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Krishi Sahayi
 
 A farm-to-consumer marketplace with farmer and shopper accounts, product listings, and order tracking.
