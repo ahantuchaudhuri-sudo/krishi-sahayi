@@ -1,4 +1,11 @@
-<img width="1470" height="956" alt="Screenshot 2026-12-20 at 1 24 29 AM" src="https://github.com/user-attachments/assets/fd4787b1-96c4-4a37-8839-e0509b3c4786" />
+<img width="1326" height="746" alt="Screenshot 2026-12-20 at 1 21 56 AM" src="https://github.com/user-attachments/assets/fe7e6de4-df52-48d8-8968-ef7b976074e6" />
+
+# 🌾 KrishiSahayi
+
+> Bridging the gap between farmers and consumers, one harvest at a time.
+
+Your project description here...
+
 
 
 
