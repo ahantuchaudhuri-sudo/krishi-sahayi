@@ -1,4 +1,5 @@
 <img width="1326" height="746" alt="Screenshot 2026-12-20 at 1 21 56 AM" src="https://github.com/user-attachments/assets/fe7e6de4-df52-48d8-8968-ef7b976074e6" />
+https://ahantuchaudhuri-sudo.github.io/krishi-sahayi/
 
 # 🌾 KrishiSahayi
 
